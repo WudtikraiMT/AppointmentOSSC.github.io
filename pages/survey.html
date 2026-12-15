@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ประเมินความพึงพอใจต่อบริการจองคิวออนไลน์">
+    <title>ประเมินความพึงพอใจ - ระบบจองคิวออนไลน์ กรมสนับสนุนบริการสุขภาพ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/survey.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header" role="banner">
+            <div class="header-top">
+                <div class="container">
+                    <div class="header-top-content">
+                        <div class="logo-group">
+                            <img src="../assets/logo-moph.svg" alt="สัญลักษณ์กระทรวงสาธารณสุข" class="logo-moph">
+                            <div class="logo-text">
+                                <span class="logo-title">กรมสนับสนุนบริการสุขภาพ</span>
+                                <span class="logo-subtitle">Department of Health Service Support</span>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <a href="../pages/login.html" class="btn btn-outline btn-sm" data-i18n="login">เข้าสู่ระบบ (สำหรับเจ้าหน้าที่)</a>
+                            <div class="lang-switcher">
+                                <button class="lang-btn active" data-lang="th" aria-label="ภาษาไทย">ไทย</button>
+                                <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="header-nav" role="navigation" aria-label="เมนูหลัก">
+                <div class="container">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="../index.html" class="nav-link" data-page="home" data-i18n="nav_home">หน้าหลัก</a></li>
+                        <li class="nav-item"><a href="booking.html" class="nav-link" data-page="booking" data-i18n="nav_booking">จองคิว</a></li>
+                        <li class="nav-item"><a href="manage.html" class="nav-link" data-page="manage" data-i18n="nav_manage">ยกเลิกคิว / เลื่อนคิว / พิมพ์ใบคิว</a></li>
+                        <li class="nav-item"><a href="survey.html" class="nav-link active" data-page="survey" data-i18n="nav_survey">ประเมินความพึงพอใจ</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main" role="main">
+            <div class="container">
+                <div class="survey-header">
+                    <h1 class="survey-title" data-i18n="survey_title">ประเมินความพึงพอใจ</h1>
+                    <p class="survey-subtitle" data-i18n="survey_subtitle">ช่วยให้คะแนนบริการเพื่อปรับปรุงคุณภาพการให้บริการ</p>
+                </div>
+
+                <form id="survey-form" class="survey-form" novalidate>
+                    <!-- Rating Sections -->
+                    <fieldset class="rating-section">
+                        <legend class="rating-section-title" data-i18n="rating_overall">ความพึงพอใจโดยรวม</legend>
+                        <div class="rating-group" role="radiogroup" aria-label="ความพึงพอใจโดยรวม">
+                            <input type="radio" id="overall-5" name="ratingOverall" value="5" required>
+                            <label for="overall-5" class="rating-label" data-rating="5">
+                                <span class="rating-star" aria-hidden="true">★★★★★</span>
+                                <span class="rating-text" data-i18n="">ยอดเยี่ยม</span>
+                            </label>
+                            <input type="radio" id="overall-4" name="ratingOverall" value="4">
+                            <label for="overall-4" class="rating-label" data-rating="4">
+                                <span class="rating-star" aria-hidden="true">★★★★☆</span>
+                                <span class="rating-text" data-i18n="">ดีมาก</span>
+                            </label>
+                            <input type="radio" id="overall-3" name="ratingOverall" value="3">
+                            <label for="overall-3" class="rating-label" data-rating="3">
+                                <span class="rating-star" aria-hidden="true">★★★☆☆</span>
+                                <span class="rating-text" data-i18n="">ดี</span>
+                            </label>
+                            <input type="radio" id="overall-2" name="ratingOverall" value="2">
+                            <label for="overall-2" class="rating-label" data-rating="2">
+                                <span class="rating-star" aria-hidden="true">★★☆☆☆</span>
+                                <span class="rating-text" data-i18n="">ปานกลาง</span>
+                            </label>
+                            <input type="radio" id="overall-1" name="ratingOverall" value="1">
+                            <label for="overall-1" class="rating-label" data-rating="1">
+                                <span class="rating-star" aria-hidden="true">★☆☆☆☆</span>
+                                <span class="rating-text" data-i18n="">ต้องปรับปรุง</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="rating-section">
+                        <legend class="rating-section-title" data-i18n="rating_staff">เจ้าหน้าที่ให้บริการ</legend>
+                        <div class="rating-group" role="radiogroup" aria-label="เจ้าหน้าที่ให้บริการ">
+                            <input type="radio" id="staff-5" name="ratingStaff" value="5" required>
+                            <label for="staff-5" class="rating-label" data-rating="5">
+                                <span class="rating-star" aria-hidden="true">★★★★★</span>
+                                <span class="rating-text" data-i18n="">ยอดเยี่ยม</span>
+                            </label>
+                            <input type="radio" id="staff-4" name="ratingStaff" value="4">
+                            <label for="staff-4" class="rating-label" data-rating="4">
+                                <span class="rating-star" aria-hidden="true">★★★★☆</span>
+                                <span class="rating-text" data-i18n="">ดีมาก</span>
+                            </label>
+                            <input type="radio" id="staff-3" name="ratingStaff" value="3">
+                            <label for="staff-3" class="rating-label" data-rating="3">
+                                <span class="rating-star" aria-hidden="true">★★★☆☆</span>
+                                <span class="rating-text" data-i18n="">ดี</span>
+                            </label>
+                            <input type="radio" id="staff-2" name="ratingStaff" value="2">
+                            <label for="staff-2" class="rating-label" data-rating="2">
+                                <span class="rating-star" aria-hidden="true">★★☆☆☆</span>
+                                <span class="rating-text" data-i18n="">ปานกลาง</span>
+                            </label>
+                            <input type="radio" id="staff-1" name="ratingStaff" value="1">
+                            <label for="staff-1" class="rating-label" data-rating="1">
+                                <span class="rating-star" aria-hidden="true">★☆☆☆☆</span>
+                                <span class="rating-text" data-i18n="">ต้องปรับปรุง</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="rating-section">
+                        <legend class="rating-section-title" data-i18n="rating_facility">สถานที่/สิ่งอำนวยความสะดวก</legend>
+                        <div class="rating-group" role="radiogroup" aria-label="สถานที่/สิ่งอำนวยความสะดวก">
+                            <input type="radio" id="facility-5" name="ratingFacility" value="5" required>
+                            <label for="facility-5" class="rating-label" data-rating="5">
+                                <span class="rating-star" aria-hidden="true">★★★★★</span>
+                                <span class="rating-text" data-i18n="">ยอดเยี่ยม</span>
+                            </label>
+                            <input type="radio" id="facility-4" name="ratingFacility" value="4">
+                            <label for="facility-4" class="rating-label" data-rating="4">
+                                <span class="rating-star" aria-hidden="true">★★★★☆</span>
+                                <span class="rating-text" data-i18n="">ดีมาก</span>
+                            </label>
+                            <input type="radio" id="facility-3" name="ratingFacility" value="3">
+                            <label for="facility-3" class="rating-label" data-rating="3">
+                                <span class="rating-star" aria-hidden="true">★★★☆☆</span>
+                                <span class="rating-text" data-i18n="">ดี</span>
+                            </label>
+                            <input type="radio" id="facility-2" name="ratingFacility" value="2">
+                            <label for="facility-2" class="rating-label" data-rating="2">
+                                <span class="rating-star" aria-hidden="true">★★☆☆☆</span>
+                                <span class="rating-text" data-i18n="">ปานกลาง</span>
+                            </label>
+                            <input type="radio" id="facility-1" name="ratingFacility" value="1">
+                            <label for="facility-1" class="rating-label" data-rating="1">
+                                <span class="rating-star" aria-hidden="true">★☆☆☆☆</span>
+                                <span class="rating-text" data-i18n="">ต้องปรับปรุง</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="rating-section">
+                        <legend class="rating-section-title" data-i18n="rating_time">ความแม่นยำของเวลา</legend>
+                        <div class="rating-group" role="radiogroup" aria-label="ความแม่นยำของเวลา">
+                            <input type="radio" id="time-5" name="ratingTime" value="5" required>
+                            <label for="time-5" class="rating-label" data-rating="5">
+                                <span class="rating-star" aria-hidden="true">★★★★★</span>
+                                <span class="rating-text" data-i18n="">ยอดเยี่ยม</span>
+                            </label>
+                            <input type="radio" id="time-4" name="ratingTime" value="4">
+                            <label for="time-4" class="rating-label" data-rating="4">
+                                <span class="rating-star" aria-hidden="true">★★★★☆</span>
+                                <span class="rating-text" data-i18n="">ดีมาก</span>
+                            </label>
+                            <input type="radio" id="time-3" name="ratingTime" value="3">
+                            <label for="time-3" class="rating-label" data-rating="3">
+                                <span class="rating-star" aria-hidden="true">★★★☆☆</span>
+                                <span class="rating-text" data-i18n="">ดี</span>
+                            </label>
+                            <input type="radio" id="time-2" name="ratingTime" value="2">
+                            <label for="time-2" class="rating-label" data-rating="2">
+                                <span class="rating-star" aria-hidden="true">★★☆☆☆</span>
+                                <span class="rating-text" data-i18n="">ปานกลาง</span>
+                            </label>
+                            <input type="radio" id="time-1" name="ratingTime" value="1">
+                            <label for="time-1" class="rating-label" data-rating="1">
+                                <span class="rating-star" aria-hidden="true">★☆☆☆☆</span>
+                                <span class="rating-text" data-i18n="">ต้องปรับปรุง</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="rating-section">
+                        <legend class="rating-section-title" data-i18n="rating_process">ขั้นตอนการให้บริการ</legend>
+                        <div class="rating-group" role="radiogroup" aria-label="ขั้นตอนการให้บริการ">
+                            <input type="radio" id="process-5" name="ratingProcess" value="5" required>
+                            <label for="process-5" class="rating-label" data-rating="5">
+                                <span class="rating-star" aria-hidden="true">★★★★★</span>
+                                <span class="rating-text" data-i18n="">ยอดเยี่ยม</span>
+                            </label>
+                            <input type="radio" id="process-4" name="ratingProcess" value="4">
+                            <label for="process-4" class="rating-label" data-rating="4">
+                                <span class="rating-star" aria-hidden="true">★★★★☆</span>
+                                <span class="rating-text" data-i18n="">ดีมาก</span>
+                            </label>
+                            <input type="radio" id="process-3" name="ratingProcess" value="3">
+                            <label for="process-3" class="rating-label" data-rating="3">
+                                <span class="rating-star" aria-hidden="true">★★★☆☆</span>
+                                <span class="rating-text" data-i18n="">ดี</span>
+                            </label>
+                            <input type="radio" id="process-2" name="ratingProcess" value="2">
+                            <label for="process-2" class="rating-label" data-rating="2">
+                                <span class="rating-star" aria-hidden="true">★★☆☆☆</span>
+                                <span class="rating-text" data-i18n="">ปานกลาง</span>
+                            </label>
+                            <input type="radio" id="process-1" name="ratingProcess" value="1">
+                            <label for="process-1" class="rating-label" data-rating="1">
+                                <span class="rating-star" aria-hidden="true">★☆☆☆☆</span>
+                                <span class="rating-text" data-i18n="">ต้องปรับปรุง</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Comment Section -->
+                    <fieldset class="comment-section">
+                        <legend class="rating-section-title" data-i18n="comment_label">ข้อเสนอแนะ/ความคิดเห็นเพิ่มเติม</legend>
+                        <div class="form-group">
+                            <textarea id="comment" name="comment" class="form-textarea" placeholder="" rows="4" maxlength="1000"></textarea>
+                            <p class="form-help"><span id="char-count">0</span>/1000 ตัวอักษร</p>
+                        </div>
+                    </fieldset>
+
+                    <!-- Submit -->
+                    <div class="form-navigation">
+                        <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="submit_survey">ส่งการประเมิน</button>
+                    </div>
+                </form>
+
+                <!-- Thank You Message (Hidden) -->
+                <div id="thank-you" class="thank-you-card" hidden>
+                    <div class="thank-you-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#4caf50"/><path d="M20 32l8 8 16-16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h2 class="thank-you-title" data-i18n="survey_thanks">ขอบคุณสำหรับการประเมินความพึงพอใจ</h2>
+                    <p class="thank-you-message">ความคิดเห็นของคุณเป็นสิ่งสำคัญที่จะช่วยให้เราพัฒนาบริการให้ดีขึ้น</p>
+                    <a href="../index.html" class="btn btn-primary mt-4" data-i18n="back_home">กลับหน้าหลัก</a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h4 data-i18n="footer_contact">ติดต่อเรา</h4>
+                        <address class="footer-address">
+                            <p>กรมสนับสนุนบริการสุขภาพ</p>
+                            <p>กระทรวงสาธารณสุข</p>
+                            <p><a href="tel:+6625901000" data-i18n="footer_phone">โทร. 0-2590-1000</a></p>
+                            <p><a href="mailto:support@hss.moph.go.th" data-i18n="footer_email">support@hss.moph.go.th</a></p>
+                        </address>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-i18n="footer_links">ลิงก์ที่เกี่ยวข้อง</h4>
+                        <ul class="footer-links">
+                            <li><a href="https://www.moph.go.th" target="_blank" rel="noopener" data-i18n="link_moph">กระทรวงสาธารณสุข</a></li>
+                            <li><a href="https://www.hss.moph.go.th" target="_blank" rel="noopener" data-i18n="link_hss">กรมสนับสนุนบริการสุขภาพ</a></li>
+                            <li><a href="https://mophconnect.go.th" target="_blank" rel="noopener" data-i18n="link_mophconnect">MOPH Connect</a></li>
+                            <li><a href="privacy.html" data-i18n="link_privacy">นโยบายความเป็นส่วนตัว</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-i18n="footer_support">ช่องทางช่วยเหลือ</h4>
+                        <ul class="footer-links">
+                            <li><a href="faq.html" data-i18n="link_faq">คำถามที่พบบ่อย (FAQ)</a></li>
+                            <li><a href="contact.html" data-i18n="link_contact">ติดต่อฝ่ายสนับสนุน</a></li>
+                            <li><a href="manual.html" data-i18n="link_manual">คู่มือการใช้งาน</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p data-i18n="copyright">© 2025 กรมสนับสนุนบริการสุขภาพ กระทรวงสาธารณสุข สงวนลิขสิทธิ์</p>
+                    <p class="footer-version" data-i18n="version">เวอร์ชัน 1.0.0</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Toast Container -->
+        <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite" hidden>
+            <div class="spinner"></div>
+            <p data-i18n="loading">กำลังโหลด...</p>
+        </div>
+
+        <script src="../js/i18n.js"></script>
+        <script src="../js/main.js"></script>
+        <script src="../js/survey.js"></script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ระบบจองคิวออนไลน์ กรมสนับสนุนบริการสุขภาพ - จองคิวออนไลน์ ยกเลิกคิว เลื่อนคิว พิมพ์ใบคิว">
+    <meta name="theme-color" content="#1e4d8c">
+    <title>ระบบจองคิวออนไลน์ กรมสนับสนุนบริการสุขภาพ :: Booking Queue Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header" role="banner">
+            <div class="header-top">
+                <div class="container">
+                    <div class="header-top-content">
+                        <div class="logo-group">
+                            <img src="assets/logo-moph.svg" alt="สัญลักษณ์กระทรวงสาธารณสุข" class="logo-moph">
+                            <div class="logo-text">
+                                <span class="logo-title">กรมสนับสนุนบริการสุขภาพ</span>
+                                <span class="logo-subtitle">Department of Health Service Support</span>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <a href="pages/login.html" class="btn btn-outline btn-sm" data-i18n="login">เข้าสู่ระบบ (สำหรับเจ้าหน้าที่)</a>
+                            <div class="lang-switcher">
+                                <button class="lang-btn active" data-lang="th" aria-label="ภาษาไทย">ไทย</button>
+                                <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="header-nav" role="navigation" aria-label="เมนูหลัก">
+                <div class="container">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html" class="nav-link active" data-page="home" data-i18n="nav_home">หน้าหลัก</a></li>
+                        <li class="nav-item"><a href="pages/booking.html" class="nav-link" data-page="booking" data-i18n="nav_booking">จองคิว</a></li>
+                        <li class="nav-item"><a href="pages/manage.html" class="nav-link" data-page="manage" data-i18n="nav_manage">ยกเลิกคิว / เลื่อนคิว / พิมพ์ใบคิว</a></li>
+                        <li class="nav-item"><a href="pages/survey.html" class="nav-link" data-page="survey" data-i18n="nav_survey">ประเมินความพึงพอใจ</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main" role="main">
+            <!-- Hero Section -->
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 id="hero-title" class="hero-title" data-i18n="hero_title">ระบบจองคิวออนไลน์</h1>
+                        <p class="hero-subtitle" data-i18n="hero_subtitle">กรมสนับสนุนบริการสุขภาพ</p>
+                        <p class="hero-description" data-i18n="hero_desc">จองคิวออนไลน์ ยกเลิกคิว เลื่อนคิว พิมพ์ใบคิว ได้สะดวก รวดเร็ว ปลอดภัย</p>
+                        <div class="hero-actions">
+                            <a href="pages/booking.html" class="btn btn-primary btn-lg" data-i18n="btn_book_now">จองคิวเลย</a>
+                            <a href="pages/manage.html" class="btn btn-secondary btn-lg" data-i18n="btn_manage_booking">จัดการคิวของฉัน</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-illustration" aria-hidden="true">
+                            <svg viewBox="0 0 400 350" class="illustration-svg">
+                                <!-- Hospital building -->
+                                <rect x="100" y="80" width="200" height="220" rx="8" fill="#e8f0fe" stroke="#1e4d8c" stroke-width="2"/>
+                                <rect x="120" y="100" width="60" height="80" rx="4" fill="#fff" stroke="#1e4d8c" stroke-width="1"/>
+                                <rect x="220" y="100" width="60" height="80" rx="4" fill="#fff" stroke="#1e4d8c" stroke-width="1"/>
+                                <rect x="150" y="200" width="100" height="60" rx="4" fill="#1e4d8c"/>
+                                <text x="200" y="235" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">HOSPITAL</text>
+                                <!-- People queueing -->
+                                <g class="people-group">
+                                    <circle cx="80" cy="280" r="20" fill="#4caf50" opacity="0.9"/>
+                                    <circle cx="80" cy="240" r="12" fill="#333"/>
+                                    <circle cx="320" cy="280" r="20" fill="#2196f3" opacity="0.9"/>
+                                    <circle cx="320" cy="240" r="12" fill="#333"/>
+                                    <circle cx="200" cy="310" r="20" fill="#ff9800" opacity="0.9"/>
+                                    <circle cx="200" cy="270" r="12" fill="#333"/>
+                                </g>
+                                <!-- Mobile phone with QR -->
+                                <rect x="30" y="150" width="50" height="90" rx="8" fill="#fff" stroke="#ddd" stroke-width="2"/>
+                                <rect x="40" y="165" width="30" height="50" rx="4" fill="#f5f5f5"/>
+                                <rect x="43" y="170" width="24" height="24" fill="#1e4d8c"/>
+                                <rect x="43" y="198" width="24" height="12" fill="#1e4d8c" opacity="0.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features/Steps Section -->
+            <section class="features" aria-labelledby="features-title">
+                <div class="container">
+                    <h2 id="features-title" class="section-title" data-i18n="how_it_works">วิธีการจองคิว</h2>
+                    <div class="steps-grid">
+                        <article class="step-card">
+                            <div class="step-number">1</div>
+                            <h3 class="step-title" data-i18n="step1_title">เลือกหน่วยบริการและประเภทงาน</h3>
+                            <p class="step-desc" data-i18n="step1_desc">เลือกหน่วยงานและระบบงานที่ต้องการขอรับบริการ จากนั้นกดปุ่ม "ถัดไป"</p>
+                        </article>
+                        <article class="step-card">
+                            <div class="step-number">2</div>
+                            <h3 class="step-title" data-i18n="step2_title">เลือกวันที่และช่วงเวลาจอง</h3>
+                            <p class="step-desc" data-i18n="step2_desc">คิวที่สามารถจองได้ จะเป็นปุ่มสีเขียวระบุคำว่า "ว่าง" เลือกกดเข้าไปได้</p>
+                        </article>
+                        <article class="step-card">
+                            <div class="step-number">3</div>
+                            <h3 class="step-title" data-i18n="step3_title">กรอกรายละเอียดข้อมูลการจอง</h3>
+                            <p class="step-desc" data-i18n="step3_desc">เลขบัตรประชาชน 13 หลัก ชื่อ-นามสกุล หน่วยงาน เบอร์โทรศัพท์ อีเมล กด "บันทึกการจอง"</p>
+                        </article>
+                        <article class="step-card">
+                            <div class="step-number">4</div>
+                            <h3 class="step-title" data-i18n="step4_title">รับรหัสอ้างอิงและพิมพ์ใบจอง</h3>
+                            <p class="step-desc" data-i18n="step4_desc">ระบบจะสุ่มรหัสอ้างอิง 6 หลัก สำหรับเลื่อน/ยกเลิก/พิมพ์ใบจอง (ต้องใช้ควบคู่กับเลขบัตรประชาชน)</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Service Categories -->
+            <section class="services" aria-labelledby="services-title">
+                <div class="container">
+                    <h2 id="services-title" class="section-title" data-i18n="service_categories">หมวดหมู่บริการ</h2>
+                    <div class="services-grid">
+                        <a href="pages/booking.html?category=hospital" class="service-card">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="20" y="28" width="12" height="12" rx="2" fill="currentColor"/><rect x="36" y="28" width="12" height="12" rx="2" fill="currentColor"/><rect x="20" y="44" width="28" height="12" rx="2" fill="currentColor"/></svg>
+                            </div>
+                            <h3 class="service-name" data-i18n="svc_hospital">โรงพยาบาล</h3>
+                            <p class="service-desc" data-i18n="svc_hospital_desc">จองคิวบริการสาธารณสุข โรงพยาบาลทั่วประเทศ</p>
+                        </a>
+                        <a href="pages/booking.html?category=medical8" class="service-card">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 12v20M32 36v16M12 32h20M36 32h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            </div>
+                            <h3 class="service-name" data-i18n="svc_medical8">งานประกอบโรคศิลปะ 8 สาขา</h3>
+                            <p class="service-desc" data-i18n="svc_medical8_desc">จองคิวขอรับบริการใบอนุญาตประกอบโรคศิลปะ</p>
+                        </a>
+                        <a href="pages/booking.html?category=medical3" class="service-card">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg viewBox="0 0 64 64"><path d="M32 8L56 24v32L32 56 8 40V24L32 8z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="8" fill="currentColor"/></svg>
+                            </div>
+                            <h3 class="service-name" data-i18n="svc_medical3">งานประกอบโรคศิลปะ 3 ศาสตร์</h3>
+                            <p class="service-desc" data-i18n="svc_medical3_desc">จองคิวขอรับบริการใบอนุญาต 3 ศาสตร์</p>
+                        </a>
+                        <a href="pages/booking.html?category=advertising" class="service-card">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg viewBox="0 0 64 64"><rect x="12" y="16" width="40" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="32,16 42,8 52,16 52,44 12,44" fill="none" stroke="currentColor" stroke-width="2"/><text x="32" y="38" text-anchor="middle" font-size="16" font-weight="bold" fill="currentColor">!</text></svg>
+                            </div>
+                            <h3 class="service-name" data-i18n="svc_advertising">งานโฆษณาสถานพยาบาล</h3>
+                            <p class="service-desc" data-i18n="svc_advertising_desc">จองคิวขอรับบริการอนุญาตโฆษณาสถานพยาบาล</p>
+                        </a>
+                        <a href="pages/booking.html?category=ivf" class="service-card">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg viewBox="0 0 64 64"><circle cx="32" cy="28" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 38c0 12-10 20-18 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="28" r="4" fill="currentColor"/></svg>
+                            </div>
+                            <h3 class="service-name" data-i18n="svc_ivf">งานเทคโนโลยีเจริญพันธุ์ (IVF)</h3>
+                            <p class="service-desc" data-i18n="svc_ivf_desc">จองคิวขอรับบริการเทคโนโลยีช่วยการเจริญพันธุ์</p>
+                        </a>
+                        <a href="pages/booking.html?category=healthbiz" class="service-card">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg viewBox="0 0 64 64"><rect x="14" y="18" width="36" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 30h24M20 38h16M20 46h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            </div>
+                            <h3 class="service-name" data-i18n="svc_healthbiz">สถานประกอบการเพื่อสุขภาพ</h3>
+                            <p class="service-desc" data-i18n="svc_healthbiz_desc">สปา พนักงานนวด ผู้ดำเนินการสปา</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rules/Terms Section -->
+            <section class="rules" aria-labelledby="rules-title">
+                <div class="container">
+                    <h2 id="rules-title" class="section-title" data-i18n="terms_title">ข้อกำหนด/เงื่อนไขในการให้บริการ</h2>
+                    <div class="rules-content">
+                        <div class="rules-grid">
+                            <article class="rule-card">
+                                <h3 class="rule-title" data-i18n="rule1_title">1. การจองคิวล่วงหน้า</h3>
+                                <p class="rule-desc" data-i18n="rule1_desc">สามารถจองคิวล่วงหน้าได้ 7 วันทำการ (ยกเว้น วันเสาร์-อาทิตย์ และ วันหยุดนักขัตฤกษ์)</p>
+                            </article>
+                            <article class="rule-card">
+                                <h3 class="rule-title" data-i18n="rule2_title">2. จำนวนคิวต่อคน</h3>
+                                <p class="rule-desc" data-i18n="rule2_desc">จองล่วงหน้าได้ 1 คิว/ 1 คน</p>
+                            </article>
+                            <article class="rule-card">
+                                <h3 class="rule-title" data-i18n="rule3_title">3. บริการต่อคิว</h3>
+                                <p class="rule-desc" data-i18n="rule3_desc">ให้บริการ 1 คิว ต่อ 1 ราย (สถานประกอบการ/สถานพยาบาล)</p>
+                            </article>
+                            <article class="rule-card">
+                                <h3 class="rule-title" data-i18n="rule4_title">4. การเลื่อนคิว</h3>
+                                <p class="rule-desc" data-i18n="rule4_desc">ต้องเลื่อนก่อนวันที่ขอรับบริการอย่างน้อย 1 วัน และสามารถเลื่อนล่วงหน้าออกไปได้ 7 วัน</p>
+                            </article>
+                            <article class="rule-card">
+                                <h3 class="rule-title" data-i18n="rule5_title">5. เวลามารับบริการ</h3>
+                                <p class="rule-desc" data-i18n="rule5_desc">ต้องมาก่อนเวลาที่จองคิวไว้ 10 นาที หากมาสายเกิน 10 นาที ถือว่าเสียสิทธิ์การจอง</p>
+                            </article>
+                            <article class="rule-card">
+                                <h3 class="rule-title" data-i18n="rule6_title">6. เงื่อนไขเพิ่มเติม</h3>
+                                <p class="rule-desc" data-i18n="rule6_desc">ให้บริการเฉพาะบุคคลที่มีชื่อตรงตามที่จองมาเท่านั้น ไม่สามารถมอบอำนาจผู้แทนอื่นได้</p>
+                            </article>
+                        </div>
+                        <details class="rules-full">
+                            <summary class="rules-summary" data-i18n="view_all_terms">ดูเงื่อนไขทั้งหมด (6.1 - 7)</summary>
+                            <div class="rules-full-content">
+                                <p><strong data-i18n="rule61_title">6.1</strong> <span data-i18n="rule61_desc">ให้บริการเฉพาะบุคคลที่มีชื่อตรงตามที่จองมาเท่านั้น ไม่สามารถมอบอำนาจหรือผู้แทนอื่นมาใช้บริการแทนได้</span></p>
+                                <p><strong data-i18n="rule62_title">6.2</strong> <span data-i18n="rule62_desc">ระยะเวลาในการให้บริการคิวละ 20 นาที เป็นการประมาณการ อาจมีความคลาดเคลื่อนได้ หรือเหตุสุดวิสัย เช่น ปัญหาเครือข่าย ไฟฟ้าดับ</span></p>
+                                <p><strong data-i18n="rule63_title">6.3</strong> <span data-i18n="rule63_desc">เจ้าหน้าที่มีสิทธิพิจารณายกเลิกการให้บริการและให้รับบัตรคิวใหม่ ณ หน่วยบริการ เช่น มีเอกสารไม่ครบถ้วน</span></p>
+                                <p><strong data-i18n="rule64_title">6.4</strong> <span data-i18n="rule64_desc">หากมีเหตุจำเป็นต้องใช้ดุลยพินิจ ให้ถือคำวินิจฉัยของเจ้าหน้าที่บริการเป็นที่สิ้นสุด</span></p>
+                                <p><strong data-i18n="rule7_title">7.</strong> <span data-i18n="rule7_desc">ในวันที่มาติดต่อรับบริการ โปรดแสดงใบจองคิวเพื่อยืนยันตัวตนกับเจ้าหน้าที่ ณ จุดที่ได้กำหนด</span></p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Access Cards -->
+            <section class="quick-access" aria-labelledby="quick-title">
+                <div class="container">
+                    <h2 id="quick-title" class="section-title" data-i18n="quick_access">เมนูด่วน</h2>
+                    <div class="quick-grid">
+                        <a href="pages/booking.html" class="quick-card">
+                            <div class="quick-icon" aria-hidden="true">
+                                <svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="16" y="20" width="32" height="8" rx="2" fill="currentColor"/><rect x="16" y="32" width="24" height="6" rx="1" fill="currentColor" opacity="0.6"/><rect x="16" y="42" width="16" height="6" rx="1" fill="currentColor" opacity="0.6"/></svg>
+                            </div>
+                            <h3 data-i18n="quick_book">จองคิวใหม่</h3>
+                            <p data-i18n="quick_book_desc">เลือกหน่วยบริการ วันที่ เวลา และกรอกข้อมูลจอง</p>
+                        </a>
+                        <a href="pages/manage.html" class="quick-card">
+                            <div class="quick-icon" aria-hidden="true">
+                                <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 16v28M16 32h32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            </div>
+                            <h3 data-i18n="quick_manage">ยกเลิก/เลื่อน/พิมพ์ใบคิว</h3>
+                            <p data-i18n="quick_manage_desc">กรอกเลขบัตรประชาชนและรหัสอ้างอิง 6 หลัก</p>
+                        </a>
+                        <a href="pages/survey.html" class="quick-card">
+                            <div class="quick-icon" aria-hidden="true">
+                                <svg viewBox="0 0 64 64"><polygon points="32,8 44,28 60,30 48,42 50,58 32,48 14,58 16,42 4,30 20,28" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="32,16 40,30 52,32 42,40 44,52 32,44 20,52 22,40 12,32 24,30" fill="currentColor"/></svg>
+                            </div>
+                            <h3 data-i18n="quick_survey">ประเมินความพึงพอใจ</h3>
+                            <p data-i18n="quick_survey_desc">ให้คะแนนและแสดงความคิดเห็นต่อบริการ</p>
+                        </a>
+                        <a href="pages/faq.html" class="quick-card">
+                            <div class="quick-icon" aria-hidden="true">
+                                <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 20a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 16v12a4 4 0 1 0 8 0v-12" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg>
+                            </div>
+                            <h3 data-i18n="quick_faq">คำถามที่พบบ่อย</h3>
+                            <p data-i18n="quick_faq_desc">คำตอบสำหรับคำถามทั่วไปเกี่ยวกับการจองคิว</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Announcement Banner -->
+            <section class="announcement" aria-labelledby="ann-title" role="region" aria-live="polite">
+                <div class="container">
+                    <div class="announcement-card">
+                        <div class="ann-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                        </div>
+                        <div class="ann-content">
+                            <h3 id="ann-title" data-i18n="ann_title">ข้อความประกาศ</h3>
+                            <p data-i18n="ann_desc">ระบบจองคิวออนไลน์จะปิดปรับปรุงระบบทุกวันเสาร์-อาทิตย์ เวลา 02.00-04.00 น. ขออภัยในความไม่สะดวกครับ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h4 data-i18n="footer_contact">ติดต่อเรา</h4>
+                        <address class="footer-address">
+                            <p>กรมสนับสนุนบริการสุขภาพ</p>
+                            <p>กระทรวงสาธารณสุข</p>
+                            <p><a href="tel:+6625901000" data-i18n="footer_phone">โทร. 0-2590-1000</a></p>
+                            <p><a href="mailto:support@hss.moph.go.th" data-i18n="footer_email">support@hss.moph.go.th</a></p>
+                        </address>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-i18n="footer_links">ลิงก์ที่เกี่ยวข้อง</h4>
+                        <ul class="footer-links">
+                            <li><a href="https://www.moph.go.th" target="_blank" rel="noopener" data-i18n="link_moph">กระทรวงสาธารณสุข</a></li>
+                            <li><a href="https://www.hss.moph.go.th" target="_blank" rel="noopener" data-i18n="link_hss">กรมสนับสนุนบริการสุขภาพ</a></li>
+                            <li><a href="https://mophconnect.go.th" target="_blank" rel="noopener" data-i18n="link_mophconnect">MOPH Connect</a></li>
+                            <li><a href="pages/privacy.html" data-i18n="link_privacy">นโยบายความเป็นส่วนตัว</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-i18n="footer_support">ช่องทางช่วยเหลือ</h4>
+                        <ul class="footer-links">
+                            <li><a href="pages/faq.html" data-i18n="link_faq">คำถามที่พบบ่อย (FAQ)</a></li>
+                            <li><a href="pages/contact.html" data-i18n="link_contact">ติดต่อฝ่ายสนับสนุน</a></li>
+                            <li><a href="pages/manual.html" data-i18n="link_manual">คู่มือการใช้งาน</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p data-i18n="copyright">© 2025 กรมสนับสนุนบริการสุขภาพ กระทรวงสาธารณสุข สงวนลิขสิทธิ์</p>
+                    <p class="footer-version" data-i18n="version">เวอร์ชัน 1.0.0</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Toast Container -->
+        <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite" hidden>
+            <div class="spinner"></div>
+            <p data-i18n="loading">กำลังโหลด...</p>
+        </div>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

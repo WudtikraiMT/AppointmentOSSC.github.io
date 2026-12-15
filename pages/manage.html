@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="จัดการคิวของฉัน - ยกเลิกคิว เลื่อนคิว พิมพ์ใบคิว">
+    <title>จัดการคิวของฉัน - ระบบจองคิวออนไลน์ กรมสนับสนุนบริการสุขภาพ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/manage.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header" role="banner">
+            <div class="header-top">
+                <div class="container">
+                    <div class="header-top-content">
+                        <div class="logo-group">
+                            <img src="../assets/logo-moph.svg" alt="สัญลักษณ์กระทรวงสาธารณสุข" class="logo-moph">
+                            <div class="logo-text">
+                                <span class="logo-title">กรมสนับสนุนบริการสุขภาพ</span>
+                                <span class="logo-subtitle">Department of Health Service Support</span>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <a href="../pages/login.html" class="btn btn-outline btn-sm" data-i18n="login">เข้าสู่ระบบ (สำหรับเจ้าหน้าที่)</a>
+                            <div class="lang-switcher">
+                                <button class="lang-btn active" data-lang="th" aria-label="ภาษาไทย">ไทย</button>
+                                <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="header-nav" role="navigation" aria-label="เมนูหลัก">
+                <div class="container">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="../index.html" class="nav-link" data-page="home" data-i18n="nav_home">หน้าหลัก</a></li>
+                        <li class="nav-item"><a href="booking.html" class="nav-link" data-page="booking" data-i18n="nav_booking">จองคิว</a></li>
+                        <li class="nav-item"><a href="manage.html" class="nav-link active" data-page="manage" data-i18n="nav_manage">ยกเลิกคิว / เลื่อนคิว / พิมพ์ใบคิว</a></li>
+                        <li class="nav-item"><a href="survey.html" class="nav-link" data-page="survey" data-i18n="nav_survey">ประเมินความพึงพอใจ</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main" role="main">
+            <div class="container">
+                <div class="manage-header">
+                    <h1 class="manage-title" data-i18n="manage_title">จัดการคิวของฉัน</h1>
+                    <p class="manage-subtitle" data-i18n="manage_subtitle">ยกเลิกคิว เลื่อนคิว พิมพ์ใบคิว</p>
+                </div>
+
+                <!-- Search Form -->
+                <section class="search-section" aria-labelledby="search-title">
+                    <h2 id="search-title" class="visually-hidden" data-i18n="manage_title">ค้นหาการจองคิว</h2>
+                    <div class="card search-card">
+                        <div class="card-body">
+                            <form id="search-form" class="search-form" novalidate>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="searchIdCard" class="form-label" data-i18n="id_card_manage">เลขบัตรประชาชน 13 หลัก <span class="required" aria-hidden="true">*</span></label>
+                                        <input type="text" id="searchIdCard" name="idCard" class="form-input" placeholder="" maxlength="13" pattern="[0-9]{13}" required autocomplete="off" inputmode="numeric">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="searchRefCode" class="form-label" data-i18n="ref_code_manage">รหัสอ้างอิง 6 หลัก <span class="required" aria-hidden="true">*</span></label>
+                                        <input type="text" id="searchRefCode" name="refCode" class="form-input" placeholder="" maxlength="6" pattern="[A-Z0-9]{6}" required autocomplete="off" style="text-transform: uppercase;">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary btn-block" data-i18n="search_booking">ค้นหาการจอง</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Booking Result (Initially Hidden) -->
+                <section id="booking-result" class="booking-result" hidden aria-labelledby="result-title">
+                    <h2 id="result-title" class="visually-hidden" data-i18n="booking_info">ข้อมูลการจองที่พบ</h2>
+
+                    <!-- Booking Info Card -->
+                    <div class="card booking-info-card">
+                        <div class="card-header d-flex justify-between align-center flex-wrap gap-3">
+                            <h3 class="card-title" data-i18n="booking_info">ข้อมูลการจอง</h3>
+                            <span class="status-badge" id="status-badge">รอรับบริการ</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="ref_code">รหัสอ้างอิง</span>
+                                    <span class="info-value" id="result-refCode">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="select_organization">หน่วยบริการ</span>
+                                    <span class="info-value" id="result-organization">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="select_service_type">ประเภทงาน</span>
+                                    <span class="info-value" id="result-serviceType">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="select_date">วันที่จอง</span>
+                                    <span class="info-value" id="result-date">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="select_time">เวลาจอง</span>
+                                    <span class="info-value" id="result-time">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="id_card_label">เลขบัตรประชาชน</span>
+                                    <span class="info-value" id="result-idCard">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="first_name_label">ชื่อ-นามสกุล</span>
+                                    <span class="info-value" id="result-name">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="organization_label">หน่วยงาน/สังกัด</span>
+                                    <span class="info-value" id="result-orgName">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="phone_label">เบอร์โทรศัพท์</span>
+                                    <span class="info-value" id="result-phone">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label" data-i18n="email_label">อีเมล</span>
+                                    <span class="info-value" id="result-email">-</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="button" class="btn btn-danger" id="cancel-btn" data-i18n="action_cancel">ยกเลิกคิว</button>
+                            <button type="button" class="btn btn-warning" id="reschedule-btn" data-i18n="action_reschedule">เลื่อนคิว</button>
+                            <button type="button" class="btn btn-primary" id="print-btn" data-i18n="action_print">พิมพ์ใบคิว</button>
+                        </div>
+                    </div>
+
+                    <!-- Reschedule Form (Initially Hidden) -->
+                    <div id="reschedule-form" class="card reschedule-card mt-4" hidden>
+                        <div class="card-header">
+                            <h3 class="card-title" data-i18n="reschedule_title">เลื่อนคิว</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="reschedule-form-inner" novalidate>
+                                <div class="form-section">
+                                    <h4 class="form-section-title" data-i18n="reschedule_select_date">เลือกวันที่ใหม่</h4>
+                                    <div class="form-group">
+                                        <label for="newDate" class="form-label" data-i18n="select_date">วันที่ <span class="required" aria-hidden="true">*</span></label>
+                                        <input type="date" id="newDate" name="newDate" class="form-input" required min="" max="">
+                                    </div>
+                                </div>
+                                <div class="form-section" id="new-time-slots-section" hidden>
+                                    <h4 class="form-section-title" data-i18n="reschedule_select_time">เลือกเวลาใหม่</h4>
+                                    <div class="time-slots-grid" id="new-time-slots" role="listbox" aria-label="ช่วงเวลาที่จองได้"></div>
+                                    <input type="hidden" id="newSelectedTime" name="newSelectedTime" required>
+                                </div>
+                                <div class="form-navigation">
+                                    <button type="button" class="btn btn-secondary" id="reschedule-cancel" data-i18n="cancel">ยกเลิก</button>
+                                    <button type="submit" class="btn btn-primary" id="reschedule-submit" disabled data-i18n="confirm">ยืนยันการเลื่อนคิว</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Not Found Message (Initially Hidden) -->
+                <div id="not-found" class="card not-found-card text-center" hidden>
+                    <div class="card-body" style="padding: var(--space-10);">
+                        <div class="not-found-icon" aria-hidden="true">
+                            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#e53935" stroke-width="2"/><path d="M32 18v16M32 40h.01" stroke="#e53935" stroke-width="2" stroke-linecap="round"/></svg>
+                        </div>
+                        <h3 class="not-found-title" data-i18n="error">ไม่พบข้อมูลการจอง</h3>
+                        <p class="not-found-message" data-i18n="no_booking_found">ไม่พบข้อมูลการจอง กรุณาตรวจสอบเลขบัตรประชาชนและรหัสอ้างอิงอีกครั้ง</p>
+                        <button type="button" class="btn btn-primary mt-4" id="search-again" data-i18n="back">ค้นหาใหม่</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h4 data-i18n="footer_contact">ติดต่อเรา</h4>
+                        <address class="footer-address">
+                            <p>กรมสนับสนุนบริการสุขภาพ</p>
+                            <p>กระทรวงสาธารณสุข</p>
+                            <p><a href="tel:+6625901000" data-i18n="footer_phone">โทร. 0-2590-1000</a></p>
+                            <p><a href="mailto:support@hss.moph.go.th" data-i18n="footer_email">support@hss.moph.go.th</a></p>
+                        </address>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-i18n="footer_links">ลิงก์ที่เกี่ยวข้อง</h4>
+                        <ul class="footer-links">
+                            <li><a href="https://www.moph.go.th" target="_blank" rel="noopener" data-i18n="link_moph">กระทรวงสาธารณสุข</a></li>
+                            <li><a href="https://www.hss.moph.go.th" target="_blank" rel="noopener" data-i18n="link_hss">กรมสนับสนุนบริการสุขภาพ</a></li>
+                            <li><a href="https://mophconnect.go.th" target="_blank" rel="noopener" data-i18n="link_mophconnect">MOPH Connect</a></li>
+                            <li><a href="privacy.html" data-i18n="link_privacy">นโยบายความเป็นส่วนตัว</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-i18n="footer_support">ช่องทางช่วยเหลือ</h4>
+                        <ul class="footer-links">
+                            <li><a href="faq.html" data-i18n="link_faq">คำถามที่พบบ่อย (FAQ)</a></li>
+                            <li><a href="contact.html" data-i18n="link_contact">ติดต่อฝ่ายสนับสนุน</a></li>
+                            <li><a href="manual.html" data-i18n="link_manual">คู่มือการใช้งาน</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p data-i18n="copyright">© 2025 กรมสนับสนุนบริการสุขภาพ กระทรวงสาธารณสุข สงวนลิขสิทธิ์</p>
+                    <p class="footer-version" data-i18n="version">เวอร์ชัน 1.0.0</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Toast Container -->
+        <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite" hidden>
+            <div class="spinner"></div>
+            <p data-i18n="loading">กำลังโหลด...</p>
+        </div>
+
+        <script src="../js/i18n.js"></script>
+        <script src="../js/main.js"></script>
+        <script src="../js/manage.js"></script>
+    </div>
+</body>
+</html>

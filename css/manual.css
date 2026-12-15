@@ -1,0 +1,235 @@
+/* ========================================
+   MOPH Queue System - Manual Page Styles
+   ======================================== */
+
+.manual-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    margin-top: var(--space-4);
+}
+
+@media (min-width: 992px) {
+    .manual-layout {
+        grid-template-columns: 280px 1fr;
+        align-items: start;
+    }
+}
+
+/* Sidebar TOC */
+.manual-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+    max-height: calc(100vh - var(--header-height) - var(--space-12));
+    overflow-y: auto;
+    padding-right: var(--space-4);
+}
+
+.toc-list {
+    list-style: none;
+    background-color: var(--color-bg-white);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+}
+
+.toc-item {
+    margin-bottom: var(--space-1);
+}
+
+.toc-item:last-child {
+    margin-bottom: 0;
+}
+
+.toc-link {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-relaxed);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+}
+
+.toc-link:hover {
+    background-color: var(--color-primary-bg);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.toc-link.active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Manual Content */
+.manual-content {
+    background-color: var(--color-bg-white);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    line-height: var(--line-height-relaxed);
+}
+
+.manual-step {
+    margin-bottom: var(--space-10);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.manual-step:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.step-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-radius: var(--radius-full);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-base);
+    flex-shrink: 0;
+}
+
+.step-content {
+    color: var(--color-text);
+}
+
+.step-content p {
+    margin-bottom: var(--space-3);
+}
+
+.step-content ul,
+.step-content ol {
+    margin: var(--space-3) 0;
+    padding-left: var(--space-6);
+}
+
+.step-content li {
+    margin-bottom: var(--space-2);
+}
+
+.step-content strong {
+    color: var(--color-text);
+}
+
+.step-content .btn-text {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+}
+
+.step-content .btn-text.primary {
+    background-color: var(--color-primary-bg);
+    color: var(--color-primary-dark);
+}
+
+.step-content .btn-text.warning {
+    background-color: #fff8e1;
+    color: #f57f17;
+}
+
+.step-content .btn-text.danger {
+    background-color: #fbe9e7;
+    color: var(--color-danger);
+}
+
+.step-content a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.step-content a:hover {
+    color: var(--color-primary-dark);
+}
+
+/* Step Image Placeholder */
+.step-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    background-color: var(--color-gray-100);
+    border: 2px dashed var(--color-gray-300);
+    border-radius: var(--radius-lg);
+    margin: var(--space-4) 0;
+    color: var(--color-gray-500);
+    font-size: var(--font-size-sm);
+    font-style: italic;
+}
+
+/* Step Tip/Warning */
+.step-tip,
+.step-warning {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    margin: var(--space-4) 0;
+}
+
+.step-tip {
+    background-color: #e3f2fd;
+    border: 1px solid #bbdefb;
+    color: #0d47a1;
+}
+
+.step-warning {
+    background-color: #fff8e1;
+    border: 1px solid #ffecb3;
+    color: #f57f17;
+}
+
+.step-tip strong,
+.step-warning strong {
+    flex-shrink: 0;
+}
+
+/* Manual Download */
+.manual-download {
+    margin-top: var(--space-10);
+    padding-top: var(--space-8);
+    border-top: 2px solid var(--color-border-light);
+    text-align: center;
+}
+
+.manual-download .btn {
+    min-width: 240px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-title { font-size: var(--font-size-2xl); }
+    .manual-content { padding: var(--space-5); }
+    .step-heading { font-size: var(--font-size-lg); flex-wrap: wrap; }
+    .manual-sidebar { position: static; max-height: none; padding-right: 0; }
+}
+
+@media (max-width: 480px) {
+    .manual-content { padding: var(--space-4); }
+    .toc-list { padding: var(--space-3); }
+}
