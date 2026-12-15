@@ -650,6 +650,10 @@ const MockData = {
 // ========================================
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Safety: ensure loading overlay is hidden
+    const loadingOverlay = document.getElementById('loading-overlay');
+    if (loadingOverlay) loadingOverlay.hidden = true;
+
     Toast.init();
     Loading.init();
     Modal.init();
