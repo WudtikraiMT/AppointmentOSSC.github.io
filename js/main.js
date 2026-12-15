@@ -656,7 +656,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     Toast.init();
     Loading.init();
-    Modal.init();
 
     // Add smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
